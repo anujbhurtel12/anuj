@@ -1,0 +1,9 @@
+const roles = ['Student Developer', 'Tech Enthusiast', 'Curious Learner', 'Future Software Developer', 'Creative Thinker'];
+const typewriter = document.querySelector('#typewriter'); let role = 0, char = 0, deleting = false;
+function type() { const word = roles[role]; typewriter.textContent = word.slice(0, char); if (!deleting && char < word.length) { char++; setTimeout(type, 75); } else if (!deleting) { deleting = true; setTimeout(type, 1300); } else if (char > 0) { char--; setTimeout(type, 42); } else { deleting = false; role = (role + 1) % roles.length; setTimeout(type, 250); } } type();
+const toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('nav');
+toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); });
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+const sections = document.querySelectorAll('main section[id]'), links = document.querySelectorAll('nav a');
+const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { document.querySelectorAll('.reveal', entry.target).forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 70)); links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id)); } }), {threshold:.22}); sections.forEach(s => observer.observe(s)); document.querySelectorAll('#home .reveal').forEach(el => el.classList.add('visible'));
+const copy = document.querySelector('#copy-email'), toast = document.querySelector('#toast'); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText('anujbhurtel11@gmail.com'); toast.textContent = 'Email copied to clipboard!'; } catch { toast.textContent = 'anujbhurtel11@gmail.com'; } toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); });

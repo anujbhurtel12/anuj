@@ -1,0 +1,23 @@
+.portrait-kicker {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 12px;
+  margin: 0;
+  color: var(--blue);
+  font: 600 10px 'DM Mono', monospace;
+  letter-spacing: .14em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.portrait img {
+  display: block;
+  object-position: center 28%;
+}
+
+.photo-placeholder { display: none; }
+
+@media (max-width: 760px) {
+  .portrait-kicker { left: 6%; top: 28px; }
+}
